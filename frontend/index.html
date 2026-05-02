@@ -1,0 +1,13 @@
+<input id="q" />
+<button onclick="run()">生成行程</button>
+<pre id="out"></pre>
+
+<script>
+async function run() {
+    const q = document.getElementById("q").value;
+    const res = await fetch("http://127.0.0.1:5000/plan?q=" + q);
+    const data = await res.json();
+    document.getElementById("out").innerText =
+        JSON.stringify(data, null, 2);
+}
+</script>
